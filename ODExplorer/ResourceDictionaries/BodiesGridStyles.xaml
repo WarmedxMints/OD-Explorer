@@ -66,7 +66,7 @@
                         Value="{DynamicResource DataGridRowHighValueBodyForeGround}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding Status}"
-                         Value="{x:Static oduModels:DiscoveryStatus.Noteable}">
+                         Value="{x:Static oduModels:DiscoveryStatus.Notable}">
                 <Setter Property="Background"
                         Value="{DynamicResource DataGridRowNoteableBodyBackground}" />
                 <Setter Property="Foreground"
@@ -218,7 +218,7 @@
                         Value="{DynamicResource DataGridRowHighValueBodyForeGround}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding Status}"
-                         Value="{x:Static oduModels:DiscoveryStatus.Noteable}">
+                         Value="{x:Static oduModels:DiscoveryStatus.Notable}">
                 <Setter Property="Background"
                         Value="{DynamicResource DataGridRowNoteableBodyBackground}" />
                 <Setter Property="Foreground"
@@ -370,7 +370,7 @@
                         Value="{DynamicResource DataGridRowHighValueBodyForeGround}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding Status}"
-                         Value="{x:Static oduModels:DiscoveryStatus.Noteable}">
+                         Value="{x:Static oduModels:DiscoveryStatus.Notable}">
                 <Setter Property="Background"
                         Value="{DynamicResource DataGridRowNoteableBodyBackground}" />
                 <Setter Property="Foreground"
@@ -458,7 +458,7 @@
                         Value="{DynamicResource DataGridRowUserMappedBodyForeGround}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding Status}"
-                         Value="{x:Static oduModels:DiscoveryStatus.Noteable}">
+                         Value="{x:Static oduModels:DiscoveryStatus.Notable}">
                 <Setter Property="Fill"
                         Value="{DynamicResource DataGridRowNoteableBodyForeGround}" />
             </DataTrigger>

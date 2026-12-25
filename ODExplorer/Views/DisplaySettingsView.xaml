@@ -18,14 +18,22 @@
     </UserControl.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition  />
+            <ColumnDefinition />
             <ColumnDefinition Width="10" />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
         <ScrollViewer Grid.Column="0"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Auto">
-            <controls:NotificationSettingsControl />
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <controls:NotificationSettingsControl />
+                <controls:ExoNotificationSettings Grid.Row="1"
+                                                  IsEnabled="{Binding EnableNotifications}" />
+            </Grid>
         </ScrollViewer>
         <ScrollViewer Grid.Column="2"
                       VerticalScrollBarVisibility="Auto"
@@ -33,17 +41,13 @@
             <Grid Width="900"
                   HorizontalAlignment="Left">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <controls:BodyNotificationSettings IsEnabled="{Binding EnableNotifications}"/>
+                <controls:BodyNotificationSettings IsEnabled="{Binding EnableNotifications}" />
 
-                <controls:ExoNotificationSettings Grid.Row="1"
-                                                  IsEnabled="{Binding EnableNotifications}" />
-
-                <controls:MiscNotificationSettings Grid.Row="2"
+                <controls:MiscNotificationSettings Grid.Row="1"
                                                    IsEnabled="{Binding EnableNotifications}" />
             </Grid>
         </ScrollViewer>

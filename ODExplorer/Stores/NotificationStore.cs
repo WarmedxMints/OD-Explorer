@@ -6,6 +6,7 @@ using ODUtils.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using ToastNotifications;
 using ToastNotifications.Core;
 using ToastNotifications.Lifetime;
@@ -196,6 +197,27 @@ namespace ODExplorer.Stores
                                                                       "Diverse Exobiology Body"));
             }
 
+            if (body.Landable && settings.BodyNotifications.HasFlag(BodyNotification.LargeRocky) 
+                && body.PlanetClass == EliteJournalReader.PlanetClass.RockyBody 
+                && body.Radius >= settings.LargeRadiusRocky)
+            {
+                var sb = new StringBuilder();
+
+                sb.AppendLine(settingsStore.SystemGridSetting.DistanceUnit switch
+                {
+                    Distance.Miles => $"{body.Radius * 0.62137:N0} mi",
+                    _ => $"{body.Radius:N0} km"
+                });
+
+                sb.AppendLine(body.GeologicalSignals > 0 ? $"{body.GeologicalSignals} Geo Signals" : "No Geological");
+                sb.AppendLine(body.BiologicalSignals > 0 ? $"{body.BiologicalSignals} Bio Signals" : "No Biological");
+
+                notifier.Notify(() => new NotableBodyNotification(BodyNotification.SmallPlanet, body,
+                                                                  "Large Radius Rocky Body",
+                                                                  sb.ToString().TrimEnd('\r', '\n'),
+                                                                  settingsStore.NotificationSettings, messageOptions));
+
+            }
             if (settings.BodyNotifications.HasFlag(BodyNotification.SmallPlanet) && body.Radius <= settings.SmallRadius)
             {
                 var radius = settingsStore.SystemGridSetting.DistanceUnit switch

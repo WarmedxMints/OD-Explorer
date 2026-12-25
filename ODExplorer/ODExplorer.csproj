@@ -6,7 +6,7 @@
     <RootNamespace>ODExplorer</RootNamespace>
     <AssemblyName>ODExplorer</AssemblyName>
     <ApplicationIcon>astronaut.ico</ApplicationIcon>
-    <Version>2.0.9.1</Version>
+    <Version>2.0.16</Version>
     <Authors>WarmedxMints</Authors>
     <PlatformTarget>x64</PlatformTarget>
     <Configurations>Debug;Release;Portable;Install</Configurations>
@@ -119,8 +119,13 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="D:\ODrepos\ODUtils\ODUtils.csproj" />
-    <ProjectReference Include="D:\ODrepos\ToastNotifications\Src\ToastNotifications\ToastNotifications.csproj" />
     <ProjectReference Include="F:\GitHub\EliteJournalReader\EliteJournalReader\EliteJournalReader.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The .NET 8 build of https://github.com/WarmedxMints/ToastNotifications (commit 3e1163f). The project itself is now .NET 10 -->
+    <Reference Include="ToastNotifications">
+      <HintPath>Libs\ToastNotifications.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Astronaut.png" />

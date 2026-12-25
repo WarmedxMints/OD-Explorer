@@ -85,7 +85,7 @@ namespace ODExplorer.Models
 
     public enum Distance
     {
-        Kilometers,
+        Kilometres,
         Miles
     }
 
@@ -103,7 +103,7 @@ namespace ODExplorer.Models
         Terraformable = 1 << 7,
         HasRings = 1 << 8,
         SurfaceGravity = 1 << 9,
-        Foorfall = 1 << 10,
+        Footfall = 1 << 10,
         All = ~(-1 << 11)
     }
 

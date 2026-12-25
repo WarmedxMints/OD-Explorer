@@ -6,10 +6,69 @@
              xmlns:local="clr-namespace:ODExplorer.Controls"
              xmlns:viewvms="clr-namespace:ODExplorer.ViewModels.ViewVMs"
              xmlns:models="clr-namespace:ODExplorer.Models"
+             xmlns:custom="clr-namespace:ODExplorer.Controls.TextBox"
              d:DataContext="{d:DesignInstance Type=viewvms:DisplaySettingsViewModel}"
              mc:Ignorable="d"
              d:DesignHeight="800"
              d:DesignWidth="800">
+    <UserControl.Resources>
+        <Style TargetType="{x:Type TextBox}"
+               x:Key="EliteTextBox">
+            <Setter Property="FontSize"
+                    Value="20" />
+            <Setter Property="Background"
+                    Value="{DynamicResource PrimaryControlBackground}" />
+            <Setter Property="BorderBrush"
+                    Value="{DynamicResource PrimaryControlBorder}" />
+            <Setter Property="CaretBrush"
+                    Value="{DynamicResource DataGridRowHighValueBodyBackground}" />
+            <Setter Property="Foreground"
+                    Value="{DynamicResource PrimaryForeground}" />
+            <Setter Property="SelectionBrush"
+                    Value="{DynamicResource SelectedBackgroundBrush}" />
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Border x:Name="border"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Background="{TemplateBinding Background}"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Focusable="false"
+                                          Padding="2 0"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled"
+                                     Value="false">
+                                <Setter Property="Opacity"
+                                        TargetName="border"
+                                        Value="0.56" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver"
+                                     Value="true">
+                                <Setter Property="BorderBrush"
+                                        TargetName="border"
+                                        Value="{DynamicResource PrimaryControlMouseOver}" />
+                            </Trigger>
+                            <Trigger Property="IsFocused"
+                                     Value="true">
+                                <Setter Property="BorderBrush"
+                                        TargetName="border"
+                                        Value="{DynamicResource PrimaryControlBorder}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
     <GroupBox Header="Notification Options"
               BorderBrush="{DynamicResource PrimaryBorder}"
               Margin="5"
@@ -184,24 +243,43 @@
                        VerticalAlignment="Center"
                        Grid.Row="4" />
 
-            <local:SliderWithValue Minimum="0"
+            <custom:NumberInputTextBox AllowDecimals="False"
+                                       Margin="10"
+                                       Grid.Row="4"
+                                       Grid.Column="1"
+                                       Style="{DynamicResource EliteTextBox}"
+                                       HorizontalContentAlignment="Right"
+                                       Width="100"
+                                       HorizontalAlignment="Left"
+                                       Value="{Binding XOffset}" />
+            <!--<local:SliderWithValue Minimum="0"
                                    Maximum="500"
                                    Margin="10"
                                    Grid.Row="4"
                                    Grid.Column="1"
-                                   Value="{Binding XOffset}" />
+                                   Value="{Binding XOffset}" />-->
 
             <TextBlock Text="Y Offset (Pixels)"
                        Margin="0,10"
                        VerticalAlignment="Center"
                        Grid.Row="5" />
 
-            <local:SliderWithValue Minimum="0"
+            <custom:NumberInputTextBox AllowDecimals="False"
+                                       Margin="10"
+                                       Grid.Row="5"
+                                       Grid.Column="1"
+                                       Style="{DynamicResource EliteTextBox}"
+                                       HorizontalContentAlignment="Right"
+                                       Width="100"
+                                       HorizontalAlignment="Left"
+                                       Value="{Binding YOffset}" />
+            
+            <!--<local:SliderWithValue Minimum="0"
                                    Maximum="500"
                                    Margin="10"
                                    Grid.Row="5"
                                    Grid.Column="1"
-                                   Value="{Binding YOffset}" />
+                                   Value="{Binding YOffset}" />-->
 
             <CheckBox Content="Enable Notifications"
                       Grid.Row="10"

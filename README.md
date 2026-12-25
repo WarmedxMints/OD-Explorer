@@ -1,5 +1,9 @@
 # OD-Explorer
 
+> **OD Explorer has been replaced by [OD Elite Tracker](https://odelitetracker.github.io/).** It has exploration and exobiology, along with colonisation, engineering, mining, missions, a system map and more.
+>
+> [Download OD Elite Tracker](https://github.com/WarmedxMints/ODEliteTracker/releases/latest). OD Explorer 2.0.16 is the last version. It still works, but it won't be updated for changes to the game.
+
 OD Explorer is a companion app for Elite Dangerous, which aids commanders in exploration and exobiology research.
 
 [Click here for the latest release](https://github.com/WarmedxMints/OD-Explorer/releases)

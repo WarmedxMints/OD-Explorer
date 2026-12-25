@@ -70,6 +70,19 @@
                                          TitlebarForeground="{StaticResource TitlebarForeGround}"
                                          TitleBarIcon="/Resources/Astronaut.png" />
 
+            <!-- Sits to the left of the minimise, maximise and close buttons -->
+            <Button Content="Replaced by OD Elite Tracker"
+                    ToolTip="OD Explorer no longer gets updates. Click to find out more"
+                    Click="ReplacementNotice_Click"
+                    WindowChrome.IsHitTestVisibleInChrome="True"
+                    Focusable="False"
+                    FontSize="14"
+                    Height="22"
+                    Width="230"
+                    Margin="0,0,150,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center" />
+
             <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="35" />

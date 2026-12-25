@@ -1,0 +1,68 @@
+﻿<windows:WindowBase x:Class="ODExplorer.Windows.ReplacementNotice"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:windows="clr-namespace:ODUtils.Windows;assembly=ODUtils"
+                    mc:Ignorable="d"
+                    x:Name="Root"
+                    Title="OD Explorer has been replaced"
+                    WindowStartupLocation="CenterOwner"
+                    ShowInTaskbar="False"
+                    ResizeMode="NoResize"
+                    SizeToContent="Height"
+                    Width="560"
+                    FontFamily="{StaticResource Eurostile}"
+                    FontSize="18"
+                    Foreground="{DynamicResource PrimaryControlForeground}"
+                    Background="{DynamicResource PrimaryBackground}">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="30"
+                      GlassFrameThickness="1" />
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <windows:TitleBarColourIcon TitlebarForeground="{StaticResource TitlebarForeGround}"
+                                    TitleBarIcon="/Resources/Astronaut.png" />
+
+        <StackPanel Grid.Row="1"
+                    Margin="20,15">
+            <TextBlock Text="OD Elite Tracker is the replacement for OD Explorer"
+                       FontSize="22"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12" />
+            <TextBlock TextWrapping="Wrap"
+                       Margin="0,0,0,12"
+                       Text="It has exploration and exobiology, along with colonisation, engineering, mining, missions, a system map and more. It is free, and reads the same journal files." />
+            <TextBlock TextWrapping="Wrap"
+                       Margin="0,0,0,12"
+                       Text="You can carry on using OD Explorer, but this is the last version. It won't be updated for changes to the game." />
+            <TextBlock TextWrapping="Wrap"
+                       Text="This message is only shown once. You can open it again from the title bar." />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="20,0,20,15">
+            <Button Content="Get OD Elite Tracker"
+                    Click="Download_Click"
+                    Width="180"
+                    Height="30" />
+            <Button Content="Visit web site"
+                    Click="WebSite_Click"
+                    Width="130"
+                    Height="30"
+                    Margin="10,0" />
+            <Button Content="Continue"
+                    IsDefault="True"
+                    IsCancel="True"
+                    Width="100"
+                    Height="30" />
+        </StackPanel>
+    </Grid>
+</windows:WindowBase>

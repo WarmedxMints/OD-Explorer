@@ -20,7 +20,7 @@ namespace ODExplorer.WPFConverters
                     _ => Application.Current.Resources["NonScoopableStar"] as SolidColorBrush,
                 };
             }
-            return new SolidColorBrush(Colors.Black); ;
+            return new SolidColorBrush(Colors.Black);
         }
 
         object? IValueConverter.ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

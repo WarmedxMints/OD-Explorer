@@ -20,7 +20,8 @@ namespace ODExplorer.Models
         ShepherdMoon            = 1 << 11,
         BioSignals              = 1 << 12,
         GeoSignals              = 1 << 13,
-        All                     = ~(-1 << 14)
+        LargeRocky               = 1 << 14,
+        All                     = ~(-1 << 15)
     }
 
     public sealed class NotableNotificationOptions
@@ -30,6 +31,7 @@ namespace ODExplorer.Models
         public double HighSurfaceGravity { get; set; } = 29;
         public double LargeRadius { get; set; } = 18_000;
         public double SmallRadius { get; set; } = 300;
+        public double LargeRadiusRocky { get; set; } = 1500;
         public double EccentricityMin { get; set; } = 0.9;
         public double FastRotationMin { get; set; } = 8;
         public double FastOrbit { get; set; } = 8;

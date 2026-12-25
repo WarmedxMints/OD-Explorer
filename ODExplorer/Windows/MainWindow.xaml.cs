@@ -18,10 +18,29 @@ namespace ODExplorer.Windows
             DataContext = viewModel;
             InitializeComponent();
             Closing += MainWindow_Closing;
+            ContentRendered += MainWindow_ContentRendered;
             viewModel.MinimiseToTrayChanged += ViewModel_MinimiseToTrayChanged;
             _trayIcon = new Icon(System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/ODExplorer;component/astronaut.ico")).Stream);
             if (viewModel.SettingsStore.MinimiseToTray)
                 ODUtils.Helpers.MinimizeToTray.Enable(this, _trayIcon);
+        }
+
+        private void MainWindow_ContentRendered(object? sender, EventArgs e)
+        {
+            ContentRendered -= MainWindow_ContentRendered;
+
+            if (DataContext is not MainViewModel vm || vm.SettingsStore.ReplacementNoticeSeen)
+                return;
+
+            vm.SettingsStore.SetReplacementNoticeSeen();
+            ShowReplacementNotice();
+        }
+
+        private void ReplacementNotice_Click(object sender, RoutedEventArgs e) => ShowReplacementNotice();
+
+        private void ShowReplacementNotice()
+        {
+            new ReplacementNotice() { Owner = this }.ShowDialog();
         }
 
         private void ViewModel_MinimiseToTrayChanged(object? sender, bool e)

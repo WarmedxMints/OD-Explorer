@@ -10,7 +10,7 @@
              Foreground="{DynamicResource PrimaryForeground}"
              d:DataContext="{d:DesignInstance Type=viewvms:DisplaySettingsViewModel}"
              mc:Ignorable="d"
-             d:DesignHeight="450"
+             d:DesignHeight="800"
              d:DesignWidth="800">
     <GroupBox Header="Body Notifications"
               BorderBrush="{DynamicResource PrimaryBorder}"
@@ -26,6 +26,7 @@
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -338,7 +339,32 @@
                        HorizontalAlignment="Left"
                        VerticalAlignment="Center" />
 
-            <StackPanel Grid.Row="12"
+            <CheckBox Style="{DynamicResource CheckBoxStyle}"
+                      IsThreeState="False"
+                      HorizontalAlignment="Left"
+                      Margin="10,5"
+                      Grid.Row="12"
+                      VerticalAlignment="Center"
+                      IsChecked="{Binding NotableSettings.BodyNotifications, Converter={StaticResource EnumFlagConverter}, ConverterParameter={x:Static models:BodyNotification.LargeRocky}}"
+                      Content="Large Radius Landable Rocky Body" />
+            <oduControls:SliderWithHeader Header="Rocky Body Minimum Radius"
+                                          IsEnabled="{Binding NotableSettings.BodyNotifications, Converter={StaticResource EnumFlagConverter}, ConverterParameter={x:Static models:BodyNotification.LargeRocky}, Mode=OneWay}"
+                                          Value="{Binding NotableSettings.LargeRadiusRocky, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          Minimum="1000"
+                                          Maximum="10000"
+                                          SmallChange="100"
+                                          LargeChange="1000"
+                                          TickFrequency="0.5"
+                                          Grid.Column="2"
+                                          Grid.Row="12" />
+            <TextBlock Grid.Row="12"
+                       Grid.Column="4"
+                       IsEnabled="{Binding NotableSettings.BodyNotifications, Converter={StaticResource EnumFlagConverter}, ConverterParameter={x:Static models:BodyNotification.LargeRocky}, Mode=OneWay}"
+                       Text="{Binding NotableSettings.LargeRadiusRocky, StringFormat={}{0:N0} km, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center" />
+            
+            <StackPanel Grid.Row="13"
                         Grid.ColumnSpan="6"
                         Orientation="Horizontal">
 

@@ -36,7 +36,7 @@ namespace ODExplorer.Models
                 IgnoreNonBodies = true,
                 ExcludeStarsFromSorting = true,
                 PressureUnit = Pressure.Pascal,
-                DistanceUnit = Distance.Kilometers
+                DistanceUnit = Distance.Kilometres
             };
         }
 

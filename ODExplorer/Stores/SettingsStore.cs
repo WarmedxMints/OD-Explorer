@@ -70,6 +70,8 @@ namespace ODExplorer.Stores
         public DateTime IgnoredCartoDate { get; set; } = DateTime.MinValue;
         public DateTime IgnoredExoDate { get; set; } = DateTime.MinValue;
         public bool MinimiseToTray { get; set; }
+        /// <summary>True once the message about OD Elite Tracker replacing this app has been shown</summary>
+        public bool ReplacementNoticeSeen { get; set; }
         #region Persistance
         public void LoadSettings()
         {
@@ -100,6 +102,7 @@ namespace ODExplorer.Stores
                 IgnoredCartoDate = SettingsDTO.SettingDtoToJson(settings.GetSettingDTO(nameof(IgnoredCartoDate)), DateTime.MinValue);
                 IgnoredExoDate = SettingsDTO.SettingDtoToJson(settings.GetSettingDTO(nameof(IgnoredExoDate)), DateTime.MinValue);
                 MinimiseToTray = SettingsDTO.SettingsDtoToBool(settings.GetSettingDTO(nameof(MinimiseToTray)), false);
+                ReplacementNoticeSeen = SettingsDTO.SettingsDtoToBool(settings.GetSettingDTO(nameof(ReplacementNoticeSeen)), false);
             }
 
             if (WindowPosition.IsZero)
@@ -135,10 +138,18 @@ namespace ODExplorer.Stores
                 SettingsDTO.EnumToSettingsDto(nameof(CodexEntryHistory), CodexEntryHistory),
                 SettingsDTO.ObjectToJsonStringDto(nameof(IgnoredCartoDate), IgnoredCartoDate),
                 SettingsDTO.ObjectToJsonStringDto(nameof(IgnoredExoDate), IgnoredExoDate),
-                SettingsDTO.BoolToSettingsDTO(nameof(MinimiseToTray), MinimiseToTray)
+                SettingsDTO.BoolToSettingsDTO(nameof(MinimiseToTray), MinimiseToTray),
+                SettingsDTO.BoolToSettingsDTO(nameof(ReplacementNoticeSeen), ReplacementNoticeSeen)
             };
 
             databaseProvider.AddSettings(settings);
+        }
+
+        /// <summary>Saved straight away so the message is only ever shown once, even if the app doesn't close cleanly</summary>
+        public void SetReplacementNoticeSeen()
+        {
+            ReplacementNoticeSeen = true;
+            databaseProvider.AddSetting(SettingsDTO.BoolToSettingsDTO(nameof(ReplacementNoticeSeen), true));
         }
         #endregion
 

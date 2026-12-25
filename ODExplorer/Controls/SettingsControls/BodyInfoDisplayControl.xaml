@@ -328,7 +328,7 @@
                 <CheckBox Width="200"
                           Content="First Footfall"
                           Style="{DynamicResource CheckBoxStyle}"
-                          IsChecked="{Binding IconDisplay, Converter={StaticResource bodyinfoEnumConverter}, ConverterParameter={x:Static models:BodyInfoIconDisplay.Foorfall}}" />
+                          IsChecked="{Binding IconDisplay, Converter={StaticResource bodyinfoEnumConverter}, ConverterParameter={x:Static models:BodyInfoIconDisplay.Footfall}}" />
             </StackPanel>
         </Grid>
     </GroupBox>
